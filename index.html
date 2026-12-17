@@ -1,855 +1,1645 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>PROJECT ASO — OPSC ASO Preparation & CBT Platform</title>
-  <link rel="stylesheet" href="./style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#101C32">
+  <title>ASO PREP — OPSC Preparation Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Oriya:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* =====================================================================
+       ASO PREP — Premium Academic Mobile Stylesheet (Embedded)
+       Palette: Midnight Navy #101C32 | Slate Blue #23344D | Antique Gold #D9A441
+                White #FFFFFF | Success Green #16866B | Warning #C58B36 | Error #C64D55
+       ===================================================================== */
+
+    :root {
+      --navy: #101C32;
+      --slate: #23344D;
+      --gold: #D9A441;
+      --gold-soft: rgba(217, 164, 65, 0.14);
+      --gold-text: #8C6214;
+      --white: #FFFFFF;
+      --green: #16866B;
+      --green-soft: rgba(22, 134, 107, 0.12);
+      --warn: #C58B36;
+      --warn-soft: rgba(197, 139, 54, 0.14);
+      --red: #C64D55;
+      --red-soft: rgba(198, 77, 85, 0.12);
+      --purple: #6E4BB3;
+      --blue: #2A62B5;
+
+      /* Light Academic Theme */
+      --bg: #F3F6FB;
+      --surface: #FFFFFF;
+      --surface-2: #EAEFF7;
+      --text: #101C32;
+      --muted: #52627A;
+      --border: #D9E2EF;
+      --shadow: 0 4px 16px rgba(16, 28, 50, 0.06);
+      --nav-bg: rgba(255, 255, 255, 0.96);
+
+      --radius: 14px;
+      --radius-sm: 10px;
+      --nav-h: 64px;
+      --header-h: 58px;
+      --max-w: 480px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0A1322;
+      --surface: #101C32;
+      --surface-2: #192944;
+      --text: #F2F5FA;
+      --muted: #9FB0C9;
+      --border: #253858;
+      --gold: #E4B252;
+      --gold-text: #E4B252;
+      --gold-soft: rgba(228, 178, 82, 0.15);
+      --green: #22A786;
+      --green-soft: rgba(34, 167, 134, 0.16);
+      --warn: #DFA54A;
+      --warn-soft: rgba(223, 165, 74, 0.16);
+      --red: #E0636C;
+      --red-soft: rgba(224, 99, 108, 0.16);
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      --nav-bg: rgba(16, 28, 50, 0.97);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", "Noto Sans Oriya", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      overflow-x: hidden;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    code {
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 0.85em;
+    }
+
+    .hidden { display: none !important; }
+    .num { font-variant-numeric: tabular-nums; }
+    .muted { color: var(--muted); }
+    .small { font-size: 0.82rem; }
+    .xs { font-size: 0.74rem; }
+    .mt-1 { margin-top: 6px; }
+    .mt-2 { margin-top: 12px; }
+    .mt-3 { margin-top: 16px; }
+    .mb-1 { margin-bottom: 6px; }
+    .mb-2 { margin-bottom: 12px; }
+
+    /* ---------------- Welcome Screen ---------------- */
+    .welcome-screen {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 60;
+      background: radial-gradient(circle at top right, #23344D 0%, #101C32 58%, #0B1424 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 24px 18px calc(24px + env(safe-area-inset-bottom));
+      overflow-y: auto;
+    }
+
+    .welcome-inner {
+      width: 100%;
+      max-width: 400px;
+      margin: auto 0;
+      text-align: center;
+      animation: fadeUp 0.32s ease;
+    }
+
+    .welcome-crest {
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      background: rgba(217, 164, 65, 0.14);
+      border: 1.5px solid rgba(217, 164, 65, 0.55);
+      color: #E4B252;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .welcome-kicker {
+      margin: 0;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #B6C5DC;
+      font-weight: 600;
+    }
+
+    .welcome-title {
+      margin: 8px 0 4px;
+      font-size: 2.3rem;
+      line-height: 1.1;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .welcome-title span { color: #E4B252; }
+
+    .welcome-sub {
+      margin: 0 0 22px;
+      font-size: 0.9rem;
+      color: #CBD6E8;
+      font-weight: 500;
+    }
+
+    .welcome-card {
+      background: rgba(35, 52, 77, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 20px 16px;
+      margin-bottom: 20px;
+    }
+
+    .welcome-tagline {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .welcome-desc {
+      margin: 6px 0 16px;
+      font-size: 0.85rem;
+      color: #C7D4E8;
+    }
+
+    .welcome-stats {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 14px;
+    }
+
+    .welcome-stat strong {
+      display: block;
+      font-size: 1.4rem;
+      color: #E4B252;
+      line-height: 1.1;
+    }
+
+    .welcome-stat span {
+      font-size: 0.72rem;
+      color: #BAC9DF;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .welcome-divider {
+      width: 1px;
+      height: 30px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .welcome-skip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: #B9C8DF;
+      cursor: pointer;
+    }
+
+    .welcome-skip input {
+      width: 16px;
+      height: 16px;
+      accent-color: #D9A441;
+    }
+
+    .welcome-palette-note {
+      margin: 22px 0 0;
+      font-size: 0.68rem;
+      color: #7E93B3;
+      letter-spacing: 0.04em;
+    }
+
+    /* ---------------- App Shell & Chrome ---------------- */
+    .app-shell {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--bg);
+      position: relative;
+      box-shadow: 0 0 40px rgba(16, 28, 50, 0.06);
+    }
+
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      height: var(--header-h);
+      background: var(--navy);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      border-bottom: 1px solid rgba(217, 164, 65, 0.3);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--gold);
+      color: #101C32;
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-name b { color: #E4B252; }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      color: #B9C8DF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 210px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.15s ease;
+    }
+
+    .icon-btn svg { flex-shrink: 0; }
+    .icon-btn:active { background: rgba(255, 255, 255, 0.18); }
+
+    .icon-btn-subtle {
+      border-color: var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .main-content {
+      padding: 14px 14px calc(var(--nav-h) + 28px + env(safe-area-inset-bottom));
+      animation: fadeUp 0.2s ease;
+    }
+
+    body.in-quiz .top-bar,
+    body.in-quiz .bottom-nav {
+      display: none !important;
+    }
+
+    body.in-quiz .main-content {
+      padding: 0 0 calc(20px + env(safe-area-inset-bottom));
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: var(--max-w);
+      z-index: 30;
+      height: calc(var(--nav-h) + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      background: var(--nav-bg);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-item {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      position: relative;
+      padding: 6px 2px;
+    }
+
+    .nav-item.active {
+      color: var(--text);
+    }
+
+    .nav-item.active svg {
+      color: var(--gold-text);
+    }
+
+    .nav-item.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 28px;
+      height: 3px;
+      border-radius: 0 0 3px 3px;
+      background: var(--gold);
+    }
+
+    /* ---------------- Cards & Headings ---------------- */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #101C32 0%, #23344D 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(217, 164, 65, 0.35);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .hero-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .hero-label {
+      margin: 0;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #E4B252;
+      font-weight: 700;
+    }
+
+    .hero-title {
+      margin: 4px 0 2px;
+      font-size: 1.18rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .hero-date {
+      margin: 0;
+      font-size: 0.78rem;
+      color: #C2D0E4;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 16px 2px 8px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 0.94rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .link-btn {
+      border: 0;
+      background: none;
+      color: var(--gold-text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 2px;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 99px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .hero-card .progress-track {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--green);
+      transition: width 0.35s ease;
+    }
+
+    .progress-fill.gold { background: var(--gold); }
+    .progress-fill.warn { background: var(--warn); }
+    .progress-fill.red { background: var(--red); }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      margin-top: 6px;
+      color: var(--muted);
+    }
+
+    .hero-card .progress-meta { color: #CBD6E8; }
+
+    /* ---------------- Grids & Stats ---------------- */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 8px;
+      text-align: center;
+    }
+
+    .stat-tile strong {
+      display: block;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .stat-tile.green strong { color: var(--green); }
+    .stat-tile.gold strong { color: var(--gold-text); }
+    .stat-tile.red strong { color: var(--red); }
+
+    .stat-tile span {
+      display: block;
+      margin-top: 3px;
+      font-size: 0.69rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .quick-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: var(--shadow);
+      min-height: 76px;
+    }
+
+    .quick-btn:active { transform: scale(0.98); }
+
+    .quick-btn strong {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .quick-btn span {
+      font-size: 0.74rem;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    .quick-btn.primary {
+      background: var(--navy);
+      border-color: rgba(217, 164, 65, 0.45);
+      color: #FFFFFF;
+    }
+
+    .quick-btn.primary strong { color: #E4B252; }
+    .quick-btn.primary span { color: #C2D0E4; }
+
+    /* ---------------- Buttons ---------------- */
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 11px;
+      padding: 11px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-block { width: 100%; }
+    .btn-lg { padding: 13px 18px; font-size: 0.96rem; min-height: 48px; }
+    .btn-sm { padding: 7px 12px; font-size: 0.8rem; min-height: 36px; border-radius: 9px; }
+
+    .btn-gold { background: var(--gold); color: #101C32; }
+    .btn-navy { background: var(--navy); color: #FFFFFF; border-color: rgba(217, 164, 65, 0.35); }
+    .btn-green { background: var(--green); color: #FFFFFF; }
+    .btn-red { background: var(--red); color: #FFFFFF; }
+    .btn-outline { background: transparent; border-color: var(--border); color: var(--text); }
+    .btn-soft { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-row > .btn { flex: 1; }
+
+    /* ---------------- Badges & Chips ---------------- */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+
+    .badge-gold { background: var(--gold-soft); color: var(--gold-text); }
+    .badge-green { background: var(--green-soft); color: var(--green); }
+    .badge-warn { background: var(--warn-soft); color: var(--warn); }
+    .badge-red { background: var(--red-soft); color: var(--red); }
+    .badge-navy { background: var(--navy); color: #E4B252; }
+
+    .chip-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .chip-row::-webkit-scrollbar { display: none; }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 99px;
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+      min-height: 34px;
+    }
+
+    .chip.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--gold);
+    }
+
+    html[data-theme="dark"] .chip.active {
+      background: var(--gold);
+      color: #101C32;
+      border-color: var(--gold);
+    }
+
+    /* ---------------- Forms ---------------- */
+    .input, .select, .textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      min-height: 44px;
+      font-size: 0.9rem;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px var(--gold-soft);
+    }
+
+    .field { margin-bottom: 12px; }
+
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+
+    .toggle-row:last-child { border-bottom: 0; padding-bottom: 0; }
+
+    .toggle-info strong {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .toggle-info span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .switch span {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background: var(--border);
+      border-radius: 99px;
+      transition: background 0.18s ease;
+      cursor: pointer;
+    }
+
+    .switch span::before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 3px;
+      top: 3px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      transition: transform 0.18s ease;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+
+    .switch input:checked + span { background: var(--green); }
+    .switch input:checked + span::before { transform: translateX(18px); }
+
+    /* Segmented Tabs */
+    .seg {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      margin-bottom: 12px;
+    }
+
+    .seg button {
+      border: 0;
+      background: transparent;
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      min-height: 36px;
+    }
+
+    .seg button.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(16, 28, 50, 0.08);
+    }
+
+    /* ---------------- Topic & Question Browse Items ---------------- */
+    .list-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px;
+      margin-bottom: 9px;
+    }
+
+    .list-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .list-item-title {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .q-browse-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .q-tags {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .q-text {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.48;
+      overflow-wrap: anywhere;
+    }
+
+    .opt-static {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .opt-static.is-correct {
+      border-color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .opt-static.is-wrong {
+      border-color: var(--red);
+      background: var(--red-soft);
+    }
+
+    .explain-box {
+      margin-top: 9px;
+      padding: 10px 11px;
+      border-left: 3px solid var(--gold);
+      background: var(--surface-2);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.83rem;
+      line-height: 1.48;
+    }
+
+    /* ---------------- Active Quiz Screen ---------------- */
+    .quiz-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(217, 164, 65, 0.35);
+    }
+
+    .quiz-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .quiz-title-wrap { min-width: 0; }
+
+    .quiz-title {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .quiz-subtitle {
+      font-size: 0.72rem;
+      color: #BAC9DF;
+    }
+
+    .timer-pill {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+      padding: 5px 10px;
+      border-radius: 99px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .timer-pill.warn { background: #C58B36; border-color: #E4B252; color: #101C32; }
+    .timer-pill.danger { background: #C64D55; border-color: #FF8E95; color: #FFFFFF; }
+
+    .quiz-progress-bar {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 9px;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      background: var(--gold);
+      transition: width 0.25s ease;
+    }
+
+    .quiz-body {
+      padding: 14px 14px 146px;
+    }
+
+    .quiz-q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .quiz-q-num {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--gold-text);
+    }
+
+    .quiz-q-text {
+      margin: 8px 0 14px;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-height: 48px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .option-btn:active { transform: scale(0.99); }
+
+    .opt-key {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .opt-val {
+      font-size: 0.91rem;
+      line-height: 1.42;
+      overflow-wrap: anywhere;
+    }
+
+    .option-btn.selected {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .option-btn.selected .opt-key {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #101C32;
+    }
+
+    .option-btn.correct {
+      border-color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .option-btn.correct .opt-key {
+      background: var(--green);
+      border-color: var(--green);
+      color: #FFFFFF;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--red);
+      background: var(--red-soft);
+    }
+
+    .option-btn.wrong .opt-key {
+      background: var(--red);
+      border-color: var(--red);
+      color: #FFFFFF;
+    }
+
+    .quiz-util-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .quiz-util-row .btn {
+      flex: 1;
+      font-size: 0.78rem;
+      padding: 8px 6px;
+      min-height: 38px;
+    }
+
+    .quiz-dock {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: var(--max-w);
+      background: var(--nav-bg);
+      border-top: 1px solid var(--border);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      z-index: 32;
+      display: grid;
+      grid-template-columns: 0.85fr 1fr 1.15fr;
+      gap: 8px;
+      backdrop-filter: blur(8px);
+    }
+
+    .bm-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      border-radius: 9px;
+      padding: 5px 9px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 32px;
+    }
+
+    .bm-btn.saved {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--gold-text);
+    }
+
+    /* ---------------- Palette Sheet ---------------- */
+    .sheet-backdrop {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 70;
+      background: rgba(10, 19, 34, 0.58);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: var(--max-w);
+      max-height: 82dvh;
+      background: var(--surface);
+      border-radius: 20px 20px 0 0;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 14px calc(14px + env(safe-area-inset-bottom));
+      animation: slideUp 0.22s ease;
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      background: var(--border);
+      border-radius: 99px;
+      margin: 0 auto 10px;
+    }
+
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .sheet-header h3 { margin: 0; font-size: 1rem; }
+    .sheet-sub { margin: 2px 0 0; font-size: 0.76rem; color: var(--muted); }
+
+    .palette-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      padding: 6px 0 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .palette-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .dot-nv { background: var(--surface-2); border: 1px solid var(--border); }
+    .dot-vu { background: var(--surface); border: 1.5px solid var(--muted); }
+    .dot-ans { background: var(--green); }
+    .dot-mk { background: var(--purple); }
+    .dot-am { background: var(--blue); }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 7px;
+      overflow-y: auto;
+      padding: 12px 2px;
+      flex: 1;
+    }
+
+    .p-cell {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 8px;
+      height: 38px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .p-cell.vu { background: var(--surface); border: 1.5px solid var(--muted); }
+    .p-cell.ans { background: var(--green); border-color: var(--green); color: #FFFFFF; }
+    .p-cell.mk { background: var(--purple); border-color: var(--purple); color: #FFFFFF; }
+    .p-cell.am { background: var(--blue); border-color: var(--blue); color: #FFFFFF; }
+    .p-cell.cur { outline: 2.5px solid var(--gold); outline-offset: 1px; }
+
+    .sheet-footer {
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ---------------- Results & Charts ---------------- */
+    .score-hero {
+      background: linear-gradient(135deg, #101C32 0%, #23344D 100%);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 18px 16px;
+      text-align: center;
+      border: 1px solid rgba(217, 164, 65, 0.4);
+      margin-bottom: 12px;
+    }
+
+    .score-big {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #E4B252;
+      line-height: 1.1;
+    }
+
+    .score-sub {
+      font-size: 0.84rem;
+      color: #CBD6E8;
+      margin-top: 4px;
+    }
+
+    .qual-row {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .qual-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #E1E8F2;
+    }
+
+    .qual-pill.pass { background: rgba(22, 134, 107, 0.35); color: #A6F0DC; }
+    .qual-pill.fail { background: rgba(198, 77, 85, 0.35); color: #FFD0D4; }
+
+    .bar-row {
+      margin-bottom: 10px;
+    }
+
+    .bar-row:last-child { margin-bottom: 0; }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.79rem;
+      margin-bottom: 4px;
+      gap: 8px;
+    }
+
+    .bar-label span:first-child {
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .spark-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 92px;
+      padding-top: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .spark-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 4px;
+    }
+
+    .spark-bar {
+      width: 100%;
+      min-height: 4px;
+      border-radius: 6px 6px 0 0;
+      background: var(--gold);
+    }
+
+    .spark-val { font-size: 0.65rem; font-weight: 700; color: var(--muted); }
+
+    /* ---------------- Modal & Toast ---------------- */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 80;
+      background: rgba(10, 19, 34, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      max-height: 84dvh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-head h3 { margin: 0; font-size: 1rem; }
+
+    .modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .modal-footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+    }
+
+    .modal-footer .btn { flex: 1; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--nav-h) + 16px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 95;
+      background: #101C32;
+      color: #FFFFFF;
+      border: 1px solid rgba(217, 164, 65, 0.5);
+      padding: 9px 16px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      max-width: 90%;
+      text-align: center;
+    }
+
+    body.in-quiz .toast {
+      bottom: calc(74px + env(safe-area-inset-bottom));
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--muted);
+    }
+
+    .empty-state strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.96rem;
+      margin-bottom: 4px;
+    }
+
+    .preset-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+
+    .preset-strip::-webkit-scrollbar { display: none; }
+
+    .preset-card {
+      min-width: 146px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 11px;
+      text-align: left;
+      flex-shrink: 0;
+    }
+
+    .preset-card strong { display: block; font-size: 0.84rem; margin-bottom: 2px; }
+    .preset-card span { display: block; font-size: 0.72rem; color: var(--muted); }
+
+    .resume-banner {
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 13px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .resume-banner strong { display: block; font-size: 0.88rem; }
+    .resume-banner span { display: block; font-size: 0.75rem; color: var(--muted); }
+
+    .qa-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      margin-top: 8px;
+    }
+
+    .qa-table th, .qa-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 6px 4px;
+      text-align: left;
+    }
+
+    .qa-table td:last-child, .qa-table th:last-child { text-align: right; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+  </style>
 </head>
-<body class="theme-welcome">
+<body>
 
-  <!-- ==================== SCREEN 01: PERSONALISED ENVELOPE WELCOME ==================== -->
-  <section id="screen-welcome" class="welcome-screen">
-    <div class="welcome-particles" aria-hidden="true">
-      <span></span><span></span><span></span><span></span><span></span><span></span>
-    </div>
-
-    <div class="welcome-container">
-      <div class="brand-emblem">
-        <span class="emblem-pill">OPSC ASO • 1915–1947+ SPECIAL EDITION</span>
-        <h1 class="brand-title">PROJECT ASO</h1>
-        <p class="brand-tagline">Her Journey. Her Preparation. Her Achievement.</p>
+  <!-- Welcome Portal -->
+  <section id="welcome-screen" class="welcome-screen hidden" aria-label="Welcome">
+    <div class="welcome-inner">
+      <div class="welcome-crest">
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3L2 8l10 5 10-5-10-5z"/>
+          <path d="M6 10.5v5.5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5"/>
+          <path d="M22 8v6"/>
+        </svg>
       </div>
+      <p class="welcome-kicker">Odisha Examination Portal • Personal Edition</p>
+      <h1 class="welcome-title">ASO <span>PREP</span></h1>
+      <p class="welcome-sub">OPSC • Assistant Section Officer</p>
 
-      <!-- Interactive Envelope -->
-      <div id="envelope-wrapper" class="envelope-wrapper" role="button" tabindex="0" aria-label="Open personal welcome envelope">
-        <div class="envelope-box" id="envelope-box">
-          <div class="envelope-flap"></div>
-          <div class="envelope-pocket"></div>
-          <div class="envelope-seal">✦</div>
-          <div class="envelope-label">Tap to Open Your Note</div>
+      <div class="welcome-card">
+        <p class="welcome-tagline">Your preparation. Your progress.</p>
+        <p class="welcome-desc" id="welcome-chapter-info">Loading active chapter…</p>
+        <div class="welcome-stats">
+          <div class="welcome-stat">
+            <strong id="welcome-q-count" class="num">0</strong>
+            <span>Questions</span>
+          </div>
+          <div class="welcome-divider"></div>
+          <div class="welcome-stat">
+            <strong id="welcome-topic-count" class="num">0</strong>
+            <span>Topics</span>
+          </div>
+          <div class="welcome-divider"></div>
+          <div class="welcome-stat">
+            <strong id="welcome-target-count" class="num">500</strong>
+            <span>Target</span>
+          </div>
         </div>
       </div>
 
-      <!-- Revealed Welcome Card -->
-      <div id="welcome-letter-card" class="welcome-letter-card hidden">
-        <div class="letter-header">
-          <span class="letter-badge">Personal Note</span>
-          <h2 id="welcome-greeting">Welcome, Future ASO!</h2>
-        </div>
-        <p id="welcome-body" class="letter-body">
-          Every big achievement begins with steady, fearless steps. This space is built exclusively for your OPSC ASO preparation—combining real exam discipline with calm, focused revision.
-        </p>
-        <div class="letter-signoff" id="welcome-signoff">— With best wishes for your journey</div>
-        <button id="btn-enter-world" class="btn btn-primary btn-lg btn-block">
-          Enter Study World →
-        </button>
-      </div>
-
-      <button id="btn-skip-intro" class="btn-link skip-intro-btn">
-        Skip Introduction →
+      <button type="button" id="btn-enter-portal" class="btn btn-gold btn-lg btn-block">
+        Enter Preparation Portal
       </button>
+
+      <label class="welcome-skip">
+        <input type="checkbox" id="chk-skip-welcome">
+        <span>Skip this screen next time</span>
+      </label>
+
+      <p class="welcome-palette-note">Midnight Navy · Slate Blue · Antique Gold · Success Green</p>
     </div>
   </section>
 
-  <!-- ==================== MAIN APPLICATION SHELL (8 SECTIONS) ==================== -->
-  <div id="app-shell" class="app-shell hidden">
+  <!-- Main Mobile App Shell -->
+  <div id="app-shell" class="app-shell">
 
-    <!-- Top Header Bar -->
-    <header class="topbar">
-      <div class="topbar-left">
-        <button id="btn-mobile-menu" class="icon-btn mobile-only" aria-label="Open menu">☰</button>
-        <div class="topbar-brand">
-          <span class="topbar-title">PROJECT ASO</span>
-          <span id="topbar-section-label" class="topbar-subtitle">Home Dashboard</span>
+    <!-- Sticky Header -->
+    <header id="top-bar" class="top-bar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">A</div>
+        <div class="brand-text">
+          <span class="brand-name">ASO <b>PREP</b></span>
+          <span class="brand-sub" id="header-chapter-chip">Loading…</span>
         </div>
       </div>
-      <div class="topbar-right">
-        <span id="topbar-streak-pill" class="streak-pill" title="Current Study Streak">🔥 0d</span>
-        <button id="btn-quick-backup" class="icon-btn" title="Export Backup" aria-label="Export Backup">💾</button>
+      <div class="top-actions">
+        <button type="button" id="btn-theme-toggle" class="icon-btn" aria-label="Toggle Light/Dark theme" title="Toggle theme">
+          <svg id="icon-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg id="icon-sun" class="hidden" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </button>
+        <button type="button" id="btn-open-welcome" class="icon-btn" aria-label="Show welcome card" title="Portal Overview">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="16" x2="12" y2="12"/>
+            <line x1="12" y1="8" x2="12.01" y2="8"/>
+          </svg>
+        </button>
       </div>
     </header>
 
-    <!-- Backup Reminder Toast -->
-    <div id="backup-reminder-bar" class="backup-banner hidden">
-      <span>Reminder: Export a JSON backup to protect your local study records.</span>
-      <div>
-        <button id="btn-banner-export" class="btn btn-xs btn-primary">Export Now</button>
-        <button id="btn-banner-dismiss" class="btn btn-xs btn-ghost">Later</button>
-      </div>
-    </div>
+    <!-- Main Content Outlet -->
+    <main id="main-content" class="main-content" role="main"></main>
 
-    <div class="app-layout">
-      <!-- Navigation Sidebar / Drawer (8 Sections) -->
-      <aside id="nav-drawer" class="nav-drawer">
-        <div class="nav-drawer-header mobile-only">
-          <span>Navigation</span>
-          <button id="btn-close-menu" class="icon-btn" aria-label="Close menu">✕</button>
-        </div>
-        <nav class="nav-list" aria-label="Primary Navigation">
-          <button class="nav-item active" data-nav="dashboard"><span class="nav-num">01</span> Home Dashboard</button>
-          <button class="nav-item" data-nav="exam-centre"><span class="nav-num">02</span> Examination Centre</button>
-          <button class="nav-item" data-nav="learning"><span class="nav-num">03</span> Learning Centre</button>
-          <button class="nav-item" data-nav="progress"><span class="nav-num">04</span> My Progress</button>
-          <button class="nav-item" data-nav="achievements"><span class="nav-num">05</span> Achievement Arena</button>
-          <button class="nav-item" data-nav="motivation"><span class="nav-num">06</span> Motivation Corner</button>
-          <button class="nav-item" data-nav="profile"><span class="nav-num">07</span> Candidate Profile</button>
-          <button class="nav-item nav-item-admin" data-nav="organiser"><span class="nav-num">08</span> Organiser Control</button>
-        </nav>
-        <div class="nav-footer">
-          <small>OPSC ASO • 1915–1947+ Bank</small>
-          <small id="nav-bank-count">100 MCQs Loaded</small>
-        </div>
-      </aside>
-      <div id="nav-backdrop" class="nav-backdrop hidden"></div>
-
-      <!-- Main Workspace -->
-      <main id="main-content" class="main-content">
-
-        <!-- ==================== 01. HOME DASHBOARD ==================== -->
-        <section id="view-dashboard" class="view-section active">
-          <div class="hero-card">
-            <div class="hero-top">
-              <div>
-                <span class="chip chip-soft" id="dash-target-badge">Target: OPSC ASO</span>
-                <h2 id="dash-greeting" class="hero-title">Welcome back!</h2>
-                <p id="dash-tease" class="hero-tease">The Indian freedom struggle isn't going to revise itself.</p>
-              </div>
-              <button id="btn-dash-start-mock" class="btn btn-primary btn-lg">
-                Start Full ASO Mock (90m)
-              </button>
-            </div>
-          </div>
-
-          <!-- 4 Key KPI Cards -->
-          <div class="stats-grid-4">
-            <div class="stat-card">
-              <span class="stat-label">Last Exam Score</span>
-              <strong id="dash-last-score" class="stat-value">—</strong>
-              <span id="dash-last-meta" class="stat-sub">No attempts yet</span>
-            </div>
-            <div class="stat-card">
-              <span class="stat-label">Personal Best</span>
-              <strong id="dash-best-score" class="stat-value">—</strong>
-              <span class="stat-sub">Out of 100 Marks</span>
-            </div>
-            <div class="stat-card">
-              <span class="stat-label">Current Streak</span>
-              <strong id="dash-streak" class="stat-value">0 Days</strong>
-              <span id="dash-today-status" class="stat-sub">Complete a session today</span>
-            </div>
-            <div class="stat-card">
-              <span class="stat-label">Syllabus Units</span>
-              <strong id="dash-units-done" class="stat-value">0 / 5</strong>
-              <span class="stat-sub">1915–1947+ Coverage</span>
-            </div>
-          </div>
-
-          <!-- Daily Study Challenge & Motivation -->
-          <div class="grid-2">
-            <div class="card">
-              <div class="card-header">
-                <h3>Daily Study Challenge</h3>
-                <span id="daily-challenge-status" class="badge">In Progress</span>
-              </div>
-              <p id="daily-challenge-desc">Complete at least 20 practice MCQs or 1 mock test today.</p>
-              <div class="progress-track">
-                <div id="daily-challenge-bar" class="progress-fill" style="width: 0%;"></div>
-              </div>
-              <div class="card-footer-row">
-                <span id="daily-challenge-count">0 / 20 Questions today</span>
-                <button class="btn btn-sm btn-secondary" data-goto="exam-centre">Practice Now</button>
-              </div>
-            </div>
-
-            <div class="card card-accent">
-              <div class="card-header">
-                <h3>Motivation of the Day</h3>
-                <button id="btn-refresh-quote" class="btn btn-xs btn-ghost">New Note ↻</button>
-              </div>
-              <blockquote id="dash-motivation-quote" class="quote-box">
-                "Success in OPSC ASO is built on accuracy—knowing when to skip a doubtful option saves 0.25 marks every time."
-              </blockquote>
-              <div class="upcoming-target-box">
-                <strong>Upcoming Revision Focus:</strong>
-                <span id="dash-revision-target">Unit 1: Arrival of Gandhi & Early Mass Movements (1915–1927)</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Syllabus Unit Quick Cards -->
-          <div class="card">
-            <div class="card-header">
-              <h3>1915–1947+ Syllabus Units (20 MCQs Each)</h3>
-              <button class="btn btn-sm btn-ghost" data-goto="learning">Open Learning Centre →</button>
-            </div>
-            <div id="dash-units-list" class="unit-cards-grid"></div>
-          </div>
-        </section>
-
-        <!-- ==================== 02. EXAMINATION CENTRE ==================== -->
-        <section id="view-exam-centre" class="view-section hidden">
-          <div class="section-header">
-            <h2>Examination Centre</h2>
-            <p>Choose between official OPSC ASO CBT simulation or expressive practice modes.</p>
-          </div>
-
-          <!-- 6 Examination Modes Grid -->
-          <div class="modes-grid">
-            <div class="mode-card mode-featured" data-mode="full_mock">
-              <span class="mode-tag">Official CBT Simulation</span>
-              <h3>1. Full ASO Mock</h3>
-              <p>100 Questions • 90 Minutes • +1 / -0.25 Marking • End-of-Exam Evaluation</p>
-              <button class="btn btn-primary btn-block">Configure Full Mock</button>
-            </div>
-
-            <div class="mode-card" data-mode="unit_practice">
-              <span class="mode-tag">Focused Unit Drill</span>
-              <h3>2. Unit-wise Practice</h3>
-              <p>20 Questions from any selected syllabus unit (Units 1 to 5).</p>
-              <button class="btn btn-secondary btn-block">Select Unit</button>
-            </div>
-
-            <div class="mode-card" data-mode="difficulty">
-              <span class="mode-tag">Tier Mastery</span>
-              <h3>3. Difficulty Challenge</h3>
-              <p>Filter strictly by Easy (35), Medium (45), or Hard (20) questions.</p>
-              <button class="btn btn-secondary btn-block">Choose Difficulty</button>
-            </div>
-
-            <div class="mode-card" data-mode="rapid_fire">
-              <span class="mode-tag">Speed Drill</span>
-              <h3>4. Rapid Fire</h3>
-              <p>10 or 15 fast-paced questions with optional per-question timer.</p>
-              <button class="btn btn-secondary btn-block">Configure Rapid Fire</button>
-            </div>
-
-            <div class="mode-card" data-mode="mistake_revision">
-              <span class="mode-tag">Weakness Fixer</span>
-              <h3>5. Mistake Revision</h3>
-              <p>Re-attempt previously wrong and skipped questions from your history.</p>
-              <button class="btn btn-secondary btn-block">Start Mistake Drill</button>
-            </div>
-
-            <div class="mode-card" data-mode="surprise">
-              <span class="mode-tag">Mixed Challenge</span>
-              <h3>6. Surprise Test</h3>
-              <p>Randomly shuffled mix across all five 1915–1947+ units and formats.</p>
-              <button class="btn btn-secondary btn-block">Launch Surprise</button>
-            </div>
-          </div>
-
-          <!-- Mode Configuration Panel -->
-          <div id="mode-config-panel" class="card config-panel hidden">
-            <div class="card-header">
-              <h3 id="config-panel-title">Configure Examination Mode</h3>
-              <button id="btn-close-config" class="btn btn-xs btn-ghost">✕ Cancel</button>
-            </div>
-            <div id="config-panel-body" class="config-form"></div>
-            <div class="config-actions">
-              <button id="btn-proceed-mode" class="btn btn-primary btn-lg">Proceed →</button>
-            </div>
-          </div>
-        </section>
-
-        <!-- ==================== SCREEN 04: FULL EXAM INSTRUCTIONS ==================== -->
-        <section id="view-instructions" class="view-section hidden">
-          <div class="card instructions-card">
-            <div class="instructions-header">
-              <span class="badge badge-navy">OPSC ASO PAPER-I CBT PROTOCOL</span>
-              <h2>General Instructions — Full Mock Examination</h2>
-              <p>Indian National Movement (1915–1947) & Immediate Post-Independence Consolidation</p>
-            </div>
-
-            <div class="instructions-body">
-              <div class="info-strip">
-                <div><strong>Total Questions:</strong> 100 MCQs</div>
-                <div><strong>Maximum Marks:</strong> 100 Marks</div>
-                <div><strong>Duration:</strong> 90 Minutes</div>
-                <div><strong>Marking:</strong> +1.00 / -0.25</div>
-              </div>
-
-              <h4>1. Examination Rules & Marking Scheme</h4>
-              <ul>
-                <li>Each question carries <strong>1 mark</strong> for a correct response.</li>
-                <li>There is a negative marking of <strong>0.25 marks</strong> for every incorrect response.</li>
-                <li>Unattempted questions carry <strong>0 marks</strong> (no penalty).</li>
-                <li>Personalised teasing/encouragement messages are strictly disabled during the Full Mock to preserve real exam focus.</li>
-              </ul>
-
-              <h4>2. Timer & Auto-Submission Policy</h4>
-              <ul>
-                <li>The 90-minute countdown clock uses real elapsed-time tracking and auto-saves your answers continuously.</li>
-                <li>Reloading the browser will restore your active session without resetting the timer.</li>
-                <li>When the timer reaches <code>00:00</code>, the examination will automatically submit.</li>
-              </ul>
-
-              <h4>3. Question Palette Legend (5 Statuses)</h4>
-              <div class="legend-grid">
-                <div class="legend-item"><span class="pal-dot st-not-visited">1</span> Not Visited</div>
-                <div class="legend-item"><span class="pal-dot st-not-answered">2</span> Not Answered</div>
-                <div class="legend-item"><span class="pal-dot st-answered">3</span> Answered</div>
-                <div class="legend-item"><span class="pal-dot st-marked">4</span> Marked for Review</div>
-                <div class="legend-item"><span class="pal-dot st-ans-marked">5</span> Answered & Marked</div>
-              </div>
-
-              <div class="disclaimer-note">
-                <strong>Practice Benchmark Note:</strong> Cutoff indicators shown in the post-exam scorecard (35% UR/SEBC, 30% SC/ST, 28% PwD) serve as self-evaluation benchmarks based on general OPSC qualifying rules and do not represent an official OPSC result.
-              </div>
-            </div>
-
-            <div class="instructions-footer">
-              <label class="checkbox-label">
-                <input type="checkbox" id="chk-confirm-instructions" />
-                <span>I have read and understood all examination rules, negative marking (+1 / -0.25), and auto-submission policies.</span>
-              </label>
-              <div class="btn-row">
-                <button id="btn-back-from-instructions" class="btn btn-ghost">← Back</button>
-                <button id="btn-begin-full-mock" class="btn btn-primary btn-lg" disabled>I am Ready to Begin</button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ==================== SCREEN 05 & 06: ACTIVE EXAM / PRACTICE ARENA ==================== -->
-        <section id="view-arena" class="view-section hidden">
-          <!-- Arena Sticky Top Bar -->
-          <div class="arena-topbar">
-            <div class="arena-meta">
-              <span id="arena-mode-badge" class="badge">FULL ASO MOCK</span>
-              <span id="arena-unit-badge" class="badge badge-outline">Unit 1</span>
-              <span id="arena-diff-badge" class="badge badge-outline">Medium</span>
-              <span id="arena-type-badge" class="badge badge-outline">Direct MCQ</span>
-            </div>
-            <div class="arena-controls-top">
-              <div id="arena-timer-box" class="timer-box">
-                <span>⏱</span>
-                <strong id="arena-timer-display">01:30:00</strong>
-              </div>
-              <button id="btn-toggle-palette" class="btn btn-sm btn-secondary mobile-only">
-                Grid (<span id="mobile-pal-count">1/100</span>)
-              </button>
-            </div>
-          </div>
-
-          <!-- Practice Mode Teasing / Feedback Toast -->
-          <div id="practice-tease-banner" class="practice-tease hidden"></div>
-
-          <!-- Arena Split Layout (Left Question, Right Palette on Desktop) -->
-          <div class="arena-layout">
-            <div class="arena-main">
-              <div class="question-card" id="question-card">
-                <div class="question-card-header">
-                  <span id="q-number-label" class="q-number">Question 1 of 100</span>
-                  <div class="q-header-right">
-                    <span id="q-topic-label" class="q-topic">Champaran Satyagraha</span>
-                    <!-- Confidence Tag (Practice Mode Only) -->
-                    <div id="confidence-box" class="confidence-box hidden">
-                      <button type="button" class="conf-btn" data-conf="sure">✓ Sure</button>
-                      <button type="button" class="conf-btn" data-conf="guess">? Guess</button>
-                    </div>
-                  </div>
-                </div>
-
-                <div id="q-text" class="q-text">Loading question...</div>
-
-                <div id="q-options-list" class="options-list"></div>
-
-                <!-- Immediate Practice Explanation Drawer -->
-                <div id="practice-instant-feedback" class="instant-feedback hidden"></div>
-              </div>
-
-              <!-- Bottom Action Bar -->
-              <div class="arena-bottom-bar">
-                <div class="arena-btn-group">
-                  <button id="btn-q-prev" class="btn btn-ghost">← Prev</button>
-                  <button id="btn-q-clear" class="btn btn-ghost">Clear</button>
-                  <button id="btn-q-mark" class="btn btn-secondary">Mark for Review & Next</button>
-                </div>
-                <div class="arena-btn-group">
-                  <button id="btn-q-save-next" class="btn btn-primary">Save & Next →</button>
-                  <button id="btn-submit-exam" class="btn btn-danger">Submit</button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Question Palette Sidebar / Mobile Drawer -->
-            <aside id="arena-palette-drawer" class="palette-panel">
-              <div class="palette-header">
-                <h4>Question Palette</h4>
-                <button id="btn-close-palette" class="icon-btn mobile-only">✕</button>
-              </div>
-              <div class="palette-summary" id="palette-summary"></div>
-              <div class="palette-grid" id="palette-grid"></div>
-              <div class="palette-footer">
-                <button id="btn-palette-submit" class="btn btn-danger btn-block">Submit Paper</button>
-              </div>
-            </aside>
-          </div>
-        </section>
-
-        <!-- ==================== RESULT REVEAL & SCORECARD SEQUENCE ==================== -->
-        <section id="view-results" class="view-section hidden">
-          <!-- Step 1: Submission Confirmation -->
-          <div class="result-confirm-banner">
-            ✓ Your examination has been submitted successfully.
-          </div>
-
-          <!-- Step 2: Animated Score Reveal -->
-          <div class="result-hero-card">
-            <span id="res-mode-title" class="badge badge-gold">FULL ASO MOCK RESULT</span>
-            <div class="score-reveal-circle">
-              <span class="score-label">NET SCORE</span>
-              <strong id="res-animated-score" class="score-big">0.00</strong>
-              <span id="res-max-score" class="score-out-of">out of 100</span>
-            </div>
-            <div id="res-benchmark-badge" class="benchmark-pill">Practice Benchmark: Evaluating...</div>
-          </div>
-
-          <!-- Step 3: Official-Style Scorecard -->
-          <div class="card">
-            <div class="card-header">
-              <h3>Official-Style Scorecard</h3>
-              <span id="res-date-label" class="stat-sub"></span>
-            </div>
-            <div class="scorecard-metrics">
-              <div class="sc-item"><span>Gross Marks</span><strong id="res-gross">0.00</strong></div>
-              <div class="sc-item"><span>Negative Deducted</span><strong id="res-negative" class="text-danger">-0.00</strong></div>
-              <div class="sc-item"><span>Correct</span><strong id="res-correct" class="text-success">0</strong></div>
-              <div class="sc-item"><span>Incorrect</span><strong id="res-wrong" class="text-danger">0</strong></div>
-              <div class="sc-item"><span>Unattempted</span><strong id="res-skipped">0</strong></div>
-              <div class="sc-item"><span>Accuracy</span><strong id="res-accuracy">0%</strong></div>
-              <div class="sc-item"><span>Time Taken</span><strong id="res-time">00m 00s</strong></div>
-              <div class="sc-item"><span>Attempt Rate</span><strong id="res-attempt-rate">0%</strong></div>
-            </div>
-          </div>
-
-          <!-- Step 4: Performance Analytics (5 Units, 4 Formats, 3 Difficulties) -->
-          <div class="grid-3">
-            <div class="card">
-              <h4>Syllabus Unit Breakdown</h4>
-              <div id="res-unit-bars" class="breakdown-list"></div>
-            </div>
-            <div class="card">
-              <h4>Question Format Breakdown</h4>
-              <div id="res-format-bars" class="breakdown-list"></div>
-            </div>
-            <div class="card">
-              <h4>Difficulty Tier Breakdown</h4>
-              <div id="res-diff-bars" class="breakdown-list"></div>
-            </div>
-          </div>
-
-          <!-- Step 5: Achievement Unlock -->
-          <div id="res-achievements-box" class="card card-gold hidden">
-            <h3>🏆 Newly Unlocked Achievements</h3>
-            <div id="res-unlocked-list" class="unlocked-badges-row"></div>
-          </div>
-
-          <!-- Step 6: Personal Letter (Placed After Scorecard) -->
-          <div class="card card-rose">
-            <div class="card-header">
-              <h3>💌 A Note After Your Attempt</h3>
-              <span class="badge">Personal Letter</span>
-            </div>
-            <p id="res-personal-letter" class="letter-body"></p>
-          </div>
-
-          <!-- Step 7: Next Preparation Recommendation -->
-          <div class="card">
-            <h3>🎯 Recommended Next Step</h3>
-            <p id="res-next-recommendation"></p>
-            <div class="result-actions-bar">
-              <button id="btn-res-retry-full" class="btn btn-primary">Retry Same Mode</button>
-              <button id="btn-res-retry-wrong" class="btn btn-secondary">Retry Incorrect Questions</button>
-              <button id="btn-res-review-all" class="btn btn-secondary">Review All Answers</button>
-              <button id="btn-res-download-scorecard" class="btn btn-ghost">Print / Save Scorecard</button>
-              <button id="btn-res-certificate" class="btn btn-gold">Download Certificate</button>
-              <button id="btn-res-dashboard" class="btn btn-ghost">Return to Dashboard</button>
-            </div>
-          </div>
-
-          <!-- Inline Answer Review Drawer -->
-          <div id="res-review-drawer" class="card hidden">
-            <div class="card-header">
-              <h3>Detailed Answer Key & Explanations</h3>
-              <div class="filter-pills" id="res-review-filters">
-                <button class="pill active" data-rfilter="all">All</button>
-                <button class="pill" data-rfilter="wrong">Incorrect</button>
-                <button class="pill" data-rfilter="skipped">Unattempted</button>
-                <button class="pill" data-rfilter="correct">Correct</button>
-              </div>
-            </div>
-            <div id="res-review-list" class="review-list"></div>
-          </div>
-        </section>
-
-        <!-- ==================== 03. LEARNING CENTRE ==================== -->
-        <section id="view-learning" class="view-section hidden">
-          <div class="section-header">
-            <h2>Learning Centre & Mistake Notebook</h2>
-            <p>Browse verified explanations, historical references, and revise saved mistakes.</p>
-          </div>
-
-          <div class="card">
-            <div class="filter-toolbar">
-              <select id="learn-unit-filter" class="input">
-                <option value="all">All 5 Units (100 MCQs)</option>
-                <option value="1">Unit 1: Early Gandhian Era (1915–1927)</option>
-                <option value="2">Unit 2: Civil Disobedience & Reforms (1927–1937)</option>
-                <option value="3">Unit 3: WWII, Quit India & INA (1938–1945)</option>
-                <option value="4">Unit 4: Freedom, Partition & Post-1947 (1945–1950)</option>
-                <option value="5">Unit 5: Odisha Freedom Struggle (1915–1948)</option>
-              </select>
-              <select id="learn-diff-filter" class="input">
-                <option value="all">All Difficulties</option>
-                <option value="Easy">Easy</option>
-                <option value="Medium">Medium</option>
-                <option value="Hard">Hard</option>
-              </select>
-              <select id="learn-type-filter" class="input">
-                <option value="all">All Formats</option>
-                <option value="Direct">Direct Concept/Fact</option>
-                <option value="Match">Match the Following</option>
-                <option value="Chronology">Chronological Ordering</option>
-                <option value="Statement">Multi-Statement / Assertion</option>
-              </select>
-              <label class="checkbox-inline">
-                <input type="checkbox" id="learn-mistakes-only" />
-                <span>Mistake Notebook Only (<span id="mistake-count-label">0</span>)</span>
-              </label>
-            </div>
-            <input type="search" id="learn-search-input" class="input" placeholder="Search topics, leaders, acts, dates (e.g., Champaran, Inchudi, 1935)..." />
-          </div>
-
-          <div id="learning-questions-list" class="review-list"></div>
-        </section>
-
-        <!-- ==================== 04. MY PROGRESS & STUDY CALENDAR ==================== -->
-        <section id="view-progress" class="view-section hidden">
-          <div class="section-header">
-            <h2>My Progress, Calendar & Weakness Report</h2>
-            <p>Track accuracy trends, daily consistency, and weak topics needing revision.</p>
-          </div>
-
-          <!-- Intelligent Weakness Report -->
-          <div class="card">
-            <div class="card-header">
-              <h3>🧠 Intelligent Weakness Report</h3>
-              <button id="btn-practice-weakest" class="btn btn-sm btn-primary">Practice Weakest Area</button>
-            </div>
-            <div id="weakness-report-body"></div>
-          </div>
-
-          <!-- Daily Study Calendar -->
-          <div class="card">
-            <div class="card-header">
-              <h3>📅 Daily Study Calendar</h3>
-              <span id="calendar-month-label" class="badge"></span>
-            </div>
-            <div id="study-calendar-grid" class="calendar-grid"></div>
-            <div class="calendar-legend">
-              <span><i class="cal-dot active"></i> Active Study / Test Day</span>
-              <span><i class="cal-dot today"></i> Today</span>
-            </div>
-          </div>
-
-          <!-- Attempt History Table -->
-          <div class="card">
-            <div class="card-header">
-              <h3>Examination & Practice History</h3>
-            </div>
-            <div id="attempt-history-list" class="history-list"></div>
-          </div>
-        </section>
-
-        <!-- ==================== 05. ACHIEVEMENT ARENA ==================== -->
-        <section id="view-achievements" class="view-section hidden">
-          <div class="section-header">
-            <h2>Achievement Arena & Secret Surprises</h2>
-            <p>Earn badges and unlock hidden milestone notes as your OPSC ASO score climbs.</p>
-          </div>
-          <div id="achievements-grid" class="badges-grid"></div>
-        </section>
-
-        <!-- ==================== 06. MOTIVATION CORNER & SECRET LETTERS ==================== -->
-        <section id="view-motivation" class="view-section hidden">
-          <div class="section-header">
-            <h2>Motivation Corner & Personal Letters</h2>
-            <p>Daily encouragement, light teasing, and milestone letters written for you.</p>
-          </div>
-          <div id="letters-grid" class="letters-grid"></div>
-        </section>
-
-        <!-- ==================== 07. CANDIDATE PROFILE ==================== -->
-        <section id="view-profile" class="view-section hidden">
-          <div class="section-header">
-            <h2>Candidate Profile & Preferences</h2>
-            <p>Personalise your greeting, preparation targets, and practice feedback behavior.</p>
-          </div>
-          <form id="profile-form" class="card form-grid">
-            <div class="form-group">
-              <label for="prof-name">Candidate Name</label>
-              <input type="text" id="prof-name" class="input" placeholder="Enter candidate name" />
-            </div>
-            <div class="form-group">
-              <label for="prof-target-exam">Target Examination</label>
-              <input type="text" id="prof-target-exam" class="input" value="OPSC ASO (Secretariat Service)" />
-            </div>
-            <div class="form-group">
-              <label for="prof-target-score">Personal Target Score (out of 100)</label>
-              <input type="number" id="prof-target-score" class="input" min="35" max="100" value="75" />
-            </div>
-            <div class="form-group">
-              <label for="prof-daily-goal">Daily Question Goal</label>
-              <input type="number" id="prof-daily-goal" class="input" min="5" max="200" value="20" />
-            </div>
-            <div class="form-group">
-              <label for="prof-tease-freq">Practice Teasing & Encouragement Frequency</label>
-              <select id="prof-tease-freq" class="input">
-                <option value="moderate">Moderate (Recommended)</option>
-                <option value="low">Low (Occasional)</option>
-                <option value="off">Off (Silent Practice)</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="prof-default-feedback">Default Practice Feedback Timing</label>
-              <select id="prof-default-feedback" class="input">
-                <option value="immediate">Immediate Feedback</option>
-                <option value="every5">After Every 5 Questions</option>
-                <option value="end">After Completing Test</option>
-              </select>
-            </div>
-            <div class="form-actions">
-              <button type="submit" class="btn btn-primary">Save Profile Preferences</button>
-            </div>
-          </form>
-        </section>
-
-        <!-- ==================== 08. ORGANISER CONTROL PANEL ==================== -->
-        <section id="view-organiser" class="view-section hidden">
-          <!-- PIN Lock Screen -->
-          <div id="admin-lock-card" class="card admin-lock-card">
-            <span class="badge">PRIVATE ORGANISER AREA</span>
-            <h2>Organiser Control Panel</h2>
-            <p class="security-notice">
-              <strong>Static Hosting Security Notice:</strong> Because this site runs on static GitHub Pages without a backend server, browser PIN protection prevents casual clicks on this device, while permanent updates to the public repository require exporting <code>questions.js</code> and committing via Git/Acode.
-            </p>
-            <div class="pin-entry-row">
-              <input type="password" id="admin-pin-input" class="input" placeholder="Enter Organiser PIN (Default: 1947)" maxlength="12" />
-              <button id="btn-unlock-admin" class="btn btn-primary">Unlock Panel</button>
-            </div>
-          </div>
-
-          <!-- Unlocked Admin Workspace -->
-          <div id="admin-workspace" class="hidden">
-            <div class="section-header admin-header-row">
-              <div>
-                <h2>Organiser Control Panel</h2>
-                <p>Manage questions, personal messages, candidate settings, and JSON/GitHub exports.</p>
-              </div>
-              <button id="btn-lock-admin" class="btn btn-sm btn-ghost">Lock Panel 🔒</button>
-            </div>
-
-            <div class="admin-tabs" id="admin-tabs">
-              <button class="pill active" data-atab="overview">Dashboard</button>
-              <button class="pill" data-atab="questions">Question & Answer Manager</button>
-              <button class="pill" data-atab="messages">Message & Letter Manager</button>
-              <button class="pill" data-atab="settings">Website & PIN Settings</button>
-              <button class="pill" data-atab="backup">Backup & GitHub Export</button>
-            </div>
-
-            <!-- Admin Tab 1: Overview -->
-            <div id="atab-overview" class="admin-tab-pane active">
-              <div class="stats-grid-4" id="admin-stats-grid"></div>
-            </div>
-
-            <!-- Admin Tab 2: Question & Answer Manager -->
-            <div id="atab-questions" class="admin-tab-pane hidden">
-              <div class="card">
-                <h3 id="q-form-heading">Add / Edit Question</h3>
-                <form id="admin-question-form" class="form-grid">
-                  <input type="hidden" id="aq-id" />
-                  <div class="form-group">
-                    <label>Syllabus Unit</label>
-                    <select id="aq-unit" class="input" required>
-                      <option value="1">Unit 1: Early Gandhian Era (1915–1927)</option>
-                      <option value="2">Unit 2: Civil Disobedience & Reforms (1927–1937)</option>
-                      <option value="3">Unit 3: WWII, Quit India & INA (1938–1945)</option>
-                      <option value="4">Unit 4: Freedom, Partition & Post-1947 (1945–1950)</option>
-                      <option value="5">Unit 5: Odisha Freedom Struggle (1915–1948)</option>
-                    </select>
-                  </div>
-                  <div class="form-group">
-                    <label>Topic Tag</label>
-                    <input type="text" id="aq-topic" class="input" placeholder="e.g., Dandi Salt March" required />
-                  </div>
-                  <div class="form-group">
-                    <label>Difficulty</label>
-                    <select id="aq-difficulty" class="input" required>
-                      <option value="Easy">Easy</option>
-                      <option value="Medium">Medium</option>
-                      <option value="Hard">Hard</option>
-                    </select>
-                  </div>
-                  <div class="form-group">
-                    <label>Question Format</label>
-                    <select id="aq-type" class="input" required>
-                      <option value="Direct">Direct Concept / Fact</option>
-                      <option value="Match">Match the Following</option>
-                      <option value="Chronology">Chronological Ordering</option>
-                      <option value="Statement">Multi-Statement / Assertion</option>
-                    </select>
-                  </div>
-                  <div class="form-group full-span">
-                    <label>Question Text</label>
-                    <textarea id="aq-question" class="input" rows="3" required></textarea>
-                  </div>
-                  <div class="form-group"><label>Option A</label><input type="text" id="aq-opt-0" class="input" required /></div>
-                  <div class="form-group"><label>Option B</label><input type="text" id="aq-opt-1" class="input" required /></div>
-                  <div class="form-group"><label>Option C</label><input type="text" id="aq-opt-2" class="input" required /></div>
-                  <div class="form-group"><label>Option D</label><input type="text" id="aq-opt-3" class="input" required /></div>
-                  <div class="form-group">
-                    <label>Verified Correct Option (Exactly One)</label>
-                    <select id="aq-answer" class="input" required>
-                      <option value="0">Option A</option>
-                      <option value="1">Option B</option>
-                      <option value="2">Option C</option>
-                      <option value="3">Option D</option>
-                    </select>
-                  </div>
-                  <div class="form-group">
-                    <label>Historical Reference</label>
-                    <input type="text" id="aq-ref" class="input" placeholder="e.g., Spectrum Modern India / OPSC Syllabus" />
-                  </div>
-                  <div class="form-group full-span">
-                    <label>Explanation</label>
-                    <textarea id="aq-explanation" class="input" rows="2" required></textarea>
-                  </div>
-                  <div class="form-actions full-span">
-                    <button type="submit" class="btn btn-primary">Save Question</button>
-                    <button type="button" id="btn-aq-reset" class="btn btn-ghost">Reset Form</button>
-                  </div>
-                </form>
-              </div>
-
-              <div class="card">
-                <div class="card-header">
-                  <h3>Existing Question Bank</h3>
-                  <input type="search" id="admin-q-search" class="input input-sm" placeholder="Filter by ID or text..." />
-                </div>
-                <div id="admin-q-list" class="admin-list"></div>
-              </div>
-            </div>
-
-            <!-- Admin Tab 3: Message & Letter Manager -->
-            <div id="atab-messages" class="admin-tab-pane hidden">
-              <div class="card">
-                <h3>Customise Welcome, Teasing & Secret Letters</h3>
-                <form id="admin-msg-form" class="form-grid">
-                  <div class="form-group full-span">
-                    <label>Welcome Envelope Greeting</label>
-                    <input type="text" id="am-welcome-title" class="input" />
-                  </div>
-                  <div class="form-group full-span">
-                    <label>Welcome Envelope Message</label>
-                    <textarea id="am-welcome-body" class="input" rows="3"></textarea>
-                  </div>
-                  <div class="form-group full-span">
-                    <label>Add New Teasing / Encouragement Line</label>
-                    <div class="inline-add-row">
-                      <input type="text" id="am-new-tease" class="input" placeholder="Write a light teasing or motivational message..." />
-                      <button type="button" id="btn-add-tease" class="btn btn-secondary">Add</button>
-                    </div>
-                  </div>
-                  <div class="form-actions full-span">
-                    <button type="submit" class="btn btn-primary">Save Message Settings</button>
-                  </div>
-                </form>
-                <div id="admin-tease-list" class="admin-list"></div>
-              </div>
-            </div>
-
-            <!-- Admin Tab 4: Website & PIN Settings -->
-            <div id="atab-settings" class="admin-tab-pane hidden">
-              <div class="card form-grid">
-                <div class="form-group">
-                  <label>Organiser Access PIN</label>
-                  <input type="text" id="as-new-pin" class="input" maxlength="12" />
-                </div>
-                <div class="form-group">
-                  <label>Organiser Sign-Off Name</label>
-                  <input type="text" id="as-organiser-name" class="input" placeholder="e.g., Your Mentor" />
-                </div>
-                <div class="form-actions full-span">
-                  <button type="button" id="btn-save-admin-settings" class="btn btn-primary">Update Settings</button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Admin Tab 5: Backup & GitHub Export -->
-            <div id="atab-backup" class="admin-tab-pane hidden">
-              <div class="card">
-                <h3>JSON Backup & Restore</h3>
-                <p>Export complete progress or granular datasets. Restoring validates schema structure before overwriting.</p>
-                <div class="btn-row wrap">
-                  <button id="btn-exp-all" class="btn btn-primary">Export Full Backup (.json)</button>
-                  <button id="btn-exp-attempts" class="btn btn-secondary">Export Attempts Only</button>
-                  <button id="btn-exp-achievements" class="btn btn-secondary">Export Achievements</button>
-                  <button id="btn-exp-prefs" class="btn btn-secondary">Export Preferences</button>
-                </div>
-                <hr class="divider" />
-                <div class="form-group">
-                  <label>Restore Backup JSON File</label>
-                  <input type="file" id="import-backup-file" accept=".json" class="input" />
-                </div>
-              </div>
-
-              <div class="card">
-                <h3>Export Updated <code>questions.js</code> for GitHub / Acode</h3>
-                <p>If you added or edited questions in the browser, copy or download the updated <code>questions.js</code> file below and commit it to your GitHub repository.</p>
-                <div class="btn-row">
-                  <button id="btn-download-questions-js" class="btn btn-primary">Download questions.js</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-      </main>
-    </div>
+    <!-- 5-Item Mobile Bottom Navigation -->
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Primary Navigation">
+      <button type="button" class="nav-item active" data-tab="home">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/>
+        </svg>
+        <span>Home</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="topics">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        </svg>
+        <span>Topics</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="quiz">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="3" width="16" height="18" rx="2"/>
+          <path d="M8 8h8M8 12h8M8 16h5"/>
+        </svg>
+        <span>Quiz</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="revise">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+        </svg>
+        <span>Revise</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="more">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="20" x2="18" y2="10"/>
+          <line x1="12" y1="20" x2="12" y2="4"/>
+          <line x1="6" y1="20" x2="6" y2="14"/>
+        </svg>
+        <span>More</span>
+      </button>
+    </nav>
   </div>
 
-  <!-- ==================== CERTIFICATE / PRINTABLE MODAL ==================== -->
-  <div id="certificate-modal" class="modal-overlay hidden">
-    <div class="modal-card certificate-modal-card">
-      <div class="certificate-frame" id="certificate-frame">
-        <div class="cert-border">
-          <span class="cert-eyebrow">PROJECT ASO • OPSC ASO PREPARATION SERIES</span>
-          <h2>Certificate of Achievement</h2>
-          <p>This certifies that</p>
-          <h3 id="cert-candidate-name" class="cert-name">Candidate</h3>
-          <p id="cert-description">has successfully completed the OPSC ASO 1915–1947+ Examination Simulation</p>
-          <div class="cert-stats-row">
-            <div><span>Score</span><strong id="cert-score">0 / 100</strong></div>
-            <div><span>Accuracy</span><strong id="cert-accuracy">0%</strong></div>
-            <div><span>Date</span><strong id="cert-date">—</strong></div>
-          </div>
-          <div class="cert-footer">
-            <span>Syllabus: Indian Freedom Movement (1915–1947+)</span>
-            <span id="cert-sign">PROJECT ASO Organiser</span>
-          </div>
+  <!-- Slide-Up Question Palette Sheet (Active Quiz) -->
+  <div id="palette-backdrop" class="sheet-backdrop hidden">
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Question Palette">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div>
+          <h3>Question Palette</h3>
+          <p class="sheet-sub" id="palette-summary">0 answered</p>
         </div>
+        <button type="button" id="btn-close-palette" class="icon-btn icon-btn-subtle" aria-label="Close palette">✕</button>
       </div>
-      <div class="modal-actions no-print">
-        <button id="btn-print-certificate" class="btn btn-primary">Print / Save as PDF</button>
-        <button id="btn-close-certificate" class="btn btn-ghost">Close</button>
+      <div class="palette-legend">
+        <span><i class="dot dot-nv"></i>Not visited</span>
+        <span><i class="dot dot-vu"></i>Unanswered</span>
+        <span><i class="dot dot-ans"></i>Answered</span>
+        <span><i class="dot dot-mk"></i>Marked</span>
+        <span><i class="dot dot-am"></i>Ans &amp; Marked</span>
+      </div>
+      <div id="palette-grid" class="palette-grid"></div>
+      <div class="sheet-footer">
+        <button type="button" id="btn-palette-submit" class="btn btn-gold btn-block">Submit Test</button>
       </div>
     </div>
   </div>
 
-  <!-- Scripts: Load 100-MCQ Bank first, then Application Engine -->
-  <script src="./questions.js"></script>
-  <script src="./app.js"></script>
+  <!-- Generic Dialog Modal -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-title">Notice</h3>
+        <button type="button" id="btn-modal-close" class="icon-btn icon-btn-subtle" aria-label="Close modal">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Data first, then App Engine (safe for Acode file:// and GitHub Pages) -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
